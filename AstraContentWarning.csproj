@@ -17,7 +17,7 @@
     <Nullable>disable</Nullable>
     <BepInExPluginGuid>astra.content-warning</BepInExPluginGuid>
     <BepInExPluginName>Astra for Content Warning</BepInExPluginName>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <SteamAppId>2881650</SteamAppId>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
