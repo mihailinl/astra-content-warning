@@ -3,10 +3,16 @@ schema = 1
 [integration]                      # metadata: shown to the user, never acted on
 id = "astra.content-warning"
 name = "Astra for Content Warning"
-version = "0.2.2"
+version = "0.2.3"
 authors = ["mihailinl"]
 license = "MIT"
 repo = "https://github.com/mihailinl/astra-content-warning"
+
+# What she does in this game, in the player's words: shown on the integration's card and install
+# sheet. One string per language, en required, at most 600 characters each.
+[integration.description]
+en = 'Goes down to the Old World with you and walks beside you, a little taller than you. Your video camera films her too, selfie mode included, and mirrors show her. She keeps you company: she takes no actions in the game and needs no switch in Games.'
+ru = 'Спускается с тобой в Старый мир и идёт рядом, чуть выше тебя ростом. Попадает в кадр твоей видеокамеры, и в режиме селфи тоже, и отражается в зеркалах. Она спутница: в игре ничего не делает и переключателей в «Играх» не требует.'
 
 # What this integration asks of Astra: the [[config_writes]] row below hands it the avatar bridge's
 # ${bridge_token}, which only the "presentation" capability allows (the Workshop catalogue refuses a
