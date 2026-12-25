@@ -70,8 +70,10 @@ namespace AstraContentWarning
             var head = HeadPosition(p);
             var groundPos = GroundPos.Get(d);
             bool grounded = IsGrounded.Get(d);
-            // On the ground the game knows the ground point; in the air, a standing height below the head.
-            var feet = grounded ? groundPos : head + Vector3.down * 1.6f;
+            // On the ground its height is the ground point's, in the air a standing height below the head. The place
+            // is under the head: the ground point goes from foot to foot, and a player who stands would seem to walk.
+            var feet = !grounded ? head + Vector3.down * 1.6f
+                : head != Vector3.zero ? new Vector3(head.x, groundPos.y, head.z) : groundPos;
             float standing = head.y - groundPos.y;
             var lookDir = LookDirection.Get(d);
             var look = new Vector3(lookDir.x, 0, lookDir.z);
