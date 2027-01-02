@@ -10,8 +10,7 @@
 #   CONFIG=<Debug|Release> this repo's own build configuration to ship (default: Release)
 #
 # .github/workflows/release.yml does the same layout in CI, from a BepInEx zip it downloads and
-# verifies by digest and a foundation release asset (still a TODO placeholder there — the
-# foundation has no GitHub release yet).
+# verifies by digest and the foundation's release asset (astra-gi.zip), digest-pinned the same way.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -65,6 +64,20 @@ if [ -f "$FOUNDATION_DIR/astra-gi.toml" ]; then
 fi
 
 rm -f astra-gi.zip
-( cd "$OUT" && zip -qr - . ) > astra-gi.zip
+if command -v zip >/dev/null; then
+  ( cd "$OUT" && zip -qr - . ) > astra-gi.zip
+else
+  # No zip (Git Bash on Windows): Python's zipfile, the same layout.
+  PYA=$(command -v python3 >/dev/null && python3 -c 'pass' 2>/dev/null && echo python3 || echo py)
+  "$PYA" - "$OUT" astra-gi.zip <<'PYEOF'
+import os, sys, zipfile
+root, out = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    for d, _, files in sorted(os.walk(root)):
+        for f in sorted(files):
+            p = os.path.join(d, f)
+            z.write(p, os.path.relpath(p, root).replace(os.sep, "/"))
+PYEOF
+fi
 echo "wrote $(pwd)/astra-gi.zip:"
 unzip -l astra-gi.zip

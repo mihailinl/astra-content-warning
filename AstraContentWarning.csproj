@@ -17,8 +17,11 @@
     <Nullable>disable</Nullable>
     <BepInExPluginGuid>astra.content-warning</BepInExPluginGuid>
     <BepInExPluginName>Astra for Content Warning</BepInExPluginName>
-    <Version>0.2.3</Version>
+    <Version>0.2.4</Version>
     <SteamAppId>2881650</SteamAppId>
+    <!-- The walk every game shares came in foundation 0.11.8: beside an older one BepInEx does not load
+         this plugin. Overridable on the command line, to build against an unreleased SDK. -->
+    <AstraSdkVersion Condition="'$(AstraSdkVersion)' == ''">[0.11.8,1)</AstraSdkVersion>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
   <!-- This machine only (git ignores it): the Astra SDK's LOCAL feed, for building against an
@@ -27,7 +30,7 @@
   <Import Project="GameDir.props.user" Condition="Exists('GameDir.props.user')" />
 
   <ItemGroup>
-    <PackageReference Include="Astra.Unity.Sdk" Version="[0.5.0,1)" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Astra.Unity.Sdk" Version="$(AstraSdkVersion)" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="BepInEx.PluginInfoProps" Version="2.1.0" PrivateAssets="all" />
     <PackageReference Include="BepInEx.Core" Version="5.4.21" PrivateAssets="all" />
     <PackageReference Include="UnityEngine.Modules" Version="2021.3.45" IncludeAssets="compile" PrivateAssets="all" />
